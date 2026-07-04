@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Chapter 10 – Introduction to HTML | Computer Science Class X</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --blue:#1a3a6b; --mid:#2563eb; --sky:#3b82f6; --lt-blue:#dbeafe;
+  --green:#16a34a; --lt-green:#dcfce7;
+  --orange:#ea580c; --lt-orange:#fff7ed;
+  --gold:#f59e0b; --lt-gold:#fef3c7;
+  --purple:#7c3aed; --lt-purple:#ede9fe;
+  --red:#dc2626; --lt-red:#fee2e2;
+  --teal:#0891b2; --lt-teal:#cffafe;
+  --bg:#f0f4ff; --card:#fff; --text:#1e293b; --muted:#64748b;
+  --code-bg:#0f172a; --code-text:#a5f3fc;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);line-height:1.75;}
+a{color:var(--mid);text-decoration:none;}
+
+/* ── NAV ── */
+nav{background:var(--blue);padding:10px 28px;display:flex;align-items:center;gap:12px;
+    position:sticky;top:0;z-index:200;box-shadow:0 2px 16px rgba(0,0,0,.35);}
+.nav-logo{color:#fff;font-weight:900;font-size:1rem;letter-spacing:.5px;}
+.nav-links{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap;}
+.nav-links a{color:#bfdbfe;font-size:.78rem;font-weight:700;padding:4px 10px;
+             border-radius:6px;border:1px solid rgba(255,255,255,.15);}
+.nav-links a:hover{background:rgba(255,255,255,.15);color:#fff;}
+.nav-badge{background:var(--gold);color:#000;font-size:.72rem;font-weight:900;
+           padding:3px 10px;border-radius:20px;}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,#0f172a 0%,#1a3a6b 45%,#1d4ed8 80%,#0ea5e9 100%);
+      color:#fff;padding:68px 28px 56px;text-align:center;position:relative;overflow:hidden;}
+.hero-grid-bg{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:40px 40px;pointer-events:none;}
+.hero-label{font-size:.78rem;font-weight:800;letter-spacing:3px;color:var(--gold);
+            text-transform:uppercase;margin-bottom:10px;}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);font-weight:900;line-height:1.1;margin-bottom:14px;}
+.hero h1 .accent{color:var(--gold);}
+.hero-sub{font-size:1.05rem;color:#bfdbfe;max-width:580px;margin:0 auto 28px;}
+.hero-pills{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:28px;}
+.pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+      color:#e0f2fe;font-size:.8rem;font-weight:700;padding:5px 14px;border-radius:20px;}
+.hero-code{background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.15);
+           border-radius:10px;padding:16px 22px;display:inline-block;text-align:left;
+           font-family:'Fira Code',monospace;font-size:.85rem;margin-top:12px;line-height:1.8;}
+.ht{color:#f472b6;} .ht2{color:#a5f3fc;} .hv{color:#fbbf24;} .hs{color:#86efac;}
+
+/* ── LEARNING OBJECTIVES ── */
+.objectives{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);
+            color:#fff;padding:36px 28px;}
+.objectives h2{font-size:1.35rem;font-weight:900;margin-bottom:18px;
+               display:flex;align-items:center;gap:10px;}
+.obj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:10px;}
+.obj-item{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+          border-radius:10px;padding:11px 15px;font-size:.88rem;
+          display:flex;align-items:flex-start;gap:10px;}
+.obj-check{background:var(--gold);color:#000;border-radius:50%;width:22px;height:22px;min-width:22px;
+           display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:900;margin-top:1px;}
+
+/* ── LAYOUT ── */
+.wrap{max-width:1100px;margin:0 auto;padding:36px 22px;}
+
+/* ── PART HEADER ── */
+.part-hdr{background:linear-gradient(90deg,var(--blue),var(--mid));color:#fff;
+          padding:16px 28px;border-radius:var(--radius) var(--radius) 0 0;
+          margin-top:48px;display:flex;align-items:center;gap:14px;}
+.part-badge{background:var(--gold);color:#000;font-weight:900;font-size:.9rem;
+            padding:5px 13px;border-radius:8px;white-space:nowrap;}
+.part-hdr h2{font-size:1.2rem;font-weight:800;}
+.section{background:var(--card);border-radius:0 0 var(--radius) var(--radius);
+         padding:34px 30px;box-shadow:0 4px 24px rgba(0,0,0,.07);}
+
+/* ── HEADINGS ── */
+.sec-title{font-size:1.4rem;font-weight:900;color:var(--blue);
+           border-left:5px solid var(--mid);padding-left:13px;
+           margin:34px 0 13px;}
+.sec-title:first-child{margin-top:0;}
+.sub{font-size:1.1rem;font-weight:800;color:var(--mid);margin:22px 0 9px;}
+.subsub{font-size:1rem;font-weight:700;color:var(--orange);margin:16px 0 7px;}
+p{margin-bottom:11px;font-size:.97rem;}
+
+/* ── CODE BLOCKS ── */
+.code-block{background:var(--code-bg);border-radius:10px;overflow:hidden;margin:18px 0;
+            box-shadow:0 4px 20px rgba(0,0,0,.3);}
+.code-bar{background:#1e293b;padding:8px 16px;display:flex;align-items:center;gap:8px;
+          border-bottom:1px solid rgba(255,255,255,.08);}
+.code-dot{width:12px;height:12px;border-radius:50%;}
+.code-label{color:#64748b;font-size:.78rem;font-family:'Fira Code',monospace;margin-left:8px;}
+.code-body{padding:18px 20px;font-family:'Fira Code',monospace;font-size:.87rem;
+           line-height:1.9;color:var(--code-text);overflow-x:auto;white-space:pre;}
+.code-body .tag{color:#f472b6;}
+.code-body .attr{color:#a5f3fc;}
+.code-body .val{color:#fbbf24;}
+.code-body .com{color:#475569;font-style:italic;}
+.code-body .text{color:#86efac;}
+
+/* ── IMAGE CARDS ── */
+.img-card{border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.12);margin:18px 0;}
+.img-card img{width:100%;height:240px;object-fit:cover;display:block;}
+.img-caption{background:var(--blue);color:#fff;font-size:.8rem;padding:8px 14px;font-weight:600;}
+.img-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:16px 0;}
+.img-row .img-card img{height:170px;}
+
+/* ── VISUAL DIAGRAMS ── */
+.diagram{background:linear-gradient(135deg,#0f172a,#1e3a8a);border-radius:12px;
+         padding:26px;margin:20px 0;color:#fff;text-align:center;}
+.diagram h3{color:var(--gold);margin-bottom:18px;font-size:1.05rem;}
+.flow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;}
+.flow-box{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+          border-radius:9px;padding:10px 14px;font-size:.82rem;font-weight:700;min-width:95px;}
+.flow-arr{color:var(--gold);font-size:1.2rem;font-weight:900;}
+
+/* 3-tech diagram */
+.tech-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0;}
+.tech-card{border-radius:12px;padding:22px 16px;text-align:center;}
+.tech-card .ti{font-size:2.5rem;margin-bottom:10px;}
+.tech-card h4{font-weight:900;font-size:1rem;margin-bottom:6px;}
+.tech-card p{font-size:.82rem;margin:0;}
+.tc-html{background:linear-gradient(135deg,#1a3a6b,#1e40af);color:#fff;}
+.tc-css{background:linear-gradient(135deg,#5b21b6,#7c3aed);color:#fff;}
+.tc-js{background:linear-gradient(135deg,#92400e,#d97706);color:#fff;}
+
+/* Tag anatomy */
+.tag-anatomy{background:var(--code-bg);border-radius:12px;padding:28px;margin:18px 0;
+             text-align:center;color:#fff;}
+.tag-anatomy .code-line{font-family:'Fira Code',monospace;font-size:1.3rem;
+                        letter-spacing:1px;margin-bottom:20px;}
+.annotations{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:8px;}
+.ann{background:rgba(255,255,255,.1);border-radius:8px;padding:8px 14px;font-size:.82rem;
+     border-left:3px solid var(--gold);}
+.ann strong{color:var(--gold);}
+
+/* HTML structure tree */
+.html-tree{background:var(--code-bg);border-radius:12px;padding:24px;margin:18px 0;
+           font-family:'Fira Code',monospace;font-size:.9rem;line-height:2;color:#e2e8f0;}
+.tree-line{padding-left:0;}
+.t0{color:#f472b6;}
+.t1{color:#a5f3fc;padding-left:24px;display:block;}
+.t2{color:#86efac;padding-left:48px;display:block;}
+.t3{color:#fbbf24;padding-left:72px;display:block;}
+.t-comment{color:#475569;font-size:.8rem;}
+
+/* ── COLOURED BOXES ── */
+.box{border-radius:12px;overflow:hidden;margin:18px 0;box-shadow:0 2px 12px rgba(0,0,0,.07);}
+.box-hdr{padding:10px 17px;font-weight:800;font-size:.93rem;
+         display:flex;align-items:center;gap:8px;}
+.box-body{padding:15px 17px;font-size:.91rem;}
+.box-body ul{padding-left:18px;}
+.box-body li{margin-bottom:5px;}
+.fact-box .box-hdr{background:var(--gold);color:#000;}
+.fact-box .box-body{background:var(--lt-gold);}
+.info-box .box-hdr{background:var(--mid);color:#fff;}
+.info-box .box-body{background:var(--lt-blue);}
+.activity-box .box-hdr{background:var(--green);color:#fff;}
+.activity-box .box-body{background:var(--lt-green);}
+.warn-box .box-hdr{background:var(--red);color:#fff;}
+.warn-box .box-body{background:var(--lt-red);}
+.tip-box .box-hdr{background:var(--purple);color:#fff;}
+.tip-box .box-body{background:var(--lt-purple);}
+.case-box .box-hdr{background:var(--orange);color:#fff;}
+.case-box .box-body{background:var(--lt-orange);}
+.summary-box .box-hdr{background:var(--teal);color:#fff;}
+.summary-box .box-body{background:var(--lt-teal);}
+
+/* ── TABLES ── */
+table{width:100%;border-collapse:collapse;margin:14px 0;border-radius:10px;
+      overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08);}
+th{background:var(--blue);color:#fff;padding:10px 13px;font-size:.87rem;text-align:left;}
+td{padding:9px 13px;font-size:.87rem;border-bottom:1px solid #e2e8f0;}
+tr:nth-child(even) td{background:#f8fafc;}
+tr:hover td{background:var(--lt-blue);}
+.cap{font-size:.76rem;color:var(--muted);text-align:center;margin-top:5px;}
+
+/* ── LISTS ── */
+ul.styled,ol.styled{padding-left:0;list-style:none;margin:10px 0;}
+ul.styled li,ol.styled li{padding:7px 12px 7px 36px;position:relative;
+  border-radius:7px;margin-bottom:4px;font-size:.94rem;
+  background:#f8fafc;border-left:3px solid var(--lt-blue);}
+ul.styled li::before{content:'▸';position:absolute;left:12px;color:var(--mid);font-size:.8rem;top:10px;}
+ol.styled{counter-reset:ol-c;}
+ol.styled li{counter-increment:ol-c;}
+ol.styled li::before{content:counter(ol-c)'.';color:var(--mid);font-weight:800;font-size:.85rem;top:8px;}
+
+/* ── STEPS ── */
+.steps{display:grid;gap:10px;margin:14px 0;}
+.step{background:var(--card);border:1px solid #e2e8f0;border-radius:10px;
+      padding:12px 16px;display:flex;align-items:flex-start;gap:14px;
+      box-shadow:0 1px 6px rgba(0,0,0,.05);}
+.step-num{background:var(--mid);color:#fff;width:28px;height:28px;min-width:28px;
+          border-radius:50%;display:flex;align-items:center;justify-content:center;
+          font-weight:900;font-size:.85rem;}
+.step-body{font-size:.92rem;line-height:1.6;}
+
+/* ── MCQ INTERACTIVE ── */
+.mcq-item{background:#f8fafc;border-radius:10px;padding:15px;
+          margin-bottom:12px;border:1px solid #e2e8f0;}
+.mcq-q{font-weight:700;font-size:.93rem;margin-bottom:9px;}
+.mcq-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.mcq-opt{padding:7px 11px;border-radius:7px;font-size:.85rem;
+         border:1.5px solid #e2e8f0;cursor:pointer;transition:.2s;background:#fff;}
+.mcq-opt:hover{border-color:var(--mid);background:var(--lt-blue);}
+.mcq-opt.correct{background:var(--lt-green);border-color:var(--green);color:var(--green);font-weight:700;}
+.mcq-opt.wrong{background:var(--lt-red);border-color:var(--red);}
+.mcq-ans{font-size:.79rem;color:var(--green);font-weight:700;margin-top:6px;display:none;}
+.mcq-item.revealed .mcq-ans{display:block;}
+
+/* ── EXERCISES ── */
+.ex-sec{margin-bottom:28px;}
+.ex-title{background:var(--blue);color:#fff;padding:9px 16px;
+          border-radius:8px 8px 0 0;font-weight:800;font-size:.95rem;}
+.ex-body{background:#fff;border:1px solid #e2e8f0;border-radius:0 0 8px 8px;padding:18px;}
+.ex-q{padding:7px 0;border-bottom:1px dashed #e2e8f0;font-size:.91rem;}
+.ex-q:last-child{border:none;}
+.ex-ans{color:var(--green);font-size:.82rem;font-weight:600;margin-left:6px;}
+
+/* ── CHECKLIST ── */
+.checklist{display:grid;gap:8px;margin:14px 0;}
+.cl-item{background:#f8fafc;border-radius:8px;padding:10px 14px;
+         display:flex;align-items:center;gap:12px;border:1px solid #e2e8f0;font-size:.9rem;}
+.cl-box{width:20px;height:20px;min-width:20px;border-radius:4px;
+        border:2px solid #cbd5e1;cursor:pointer;display:flex;
+        align-items:center;justify-content:center;font-size:.75rem;transition:.2s;}
+.cl-box.checked{background:var(--green);border-color:var(--green);color:#fff;}
+
+/* ── SIDEBAR SCROLLSPY ── */
+.scrollspy{position:fixed;right:16px;top:50%;transform:translateY(-50%);
+           display:flex;flex-direction:column;gap:7px;z-index:100;}
+.spy-dot{width:11px;height:11px;border-radius:50%;background:rgba(37,99,235,.2);
+         cursor:pointer;transition:.2s;border:2px solid transparent;}
+.spy-dot.active{background:var(--mid);border-color:#fff;transform:scale(1.3);}
+@media(max-width:900px){.scrollspy{display:none;}}
+
+/* ── GRID HELPERS ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:14px 0;}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0;}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:14px 0;}
+.card{background:var(--card);border-radius:12px;padding:18px;
+      box-shadow:0 2px 12px rgba(0,0,0,.07);border-top:4px solid var(--mid);transition:.2s;}
+.card:hover{transform:translateY(-3px);}
+.card .ci{font-size:2rem;margin-bottom:8px;}
+.card h4{font-weight:800;color:var(--blue);margin-bottom:5px;}
+.card p{font-size:.84rem;color:var(--muted);margin:0;}
+
+/* ── COMPARISON TABLE ── */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:12px;
+         overflow:hidden;margin:14px 0;box-shadow:0 2px 12px rgba(0,0,0,.1);}
+.cmp-col{}
+.cmp-hdr{padding:12px 16px;font-weight:900;font-size:.93rem;text-align:center;}
+.cmp-row{padding:10px 14px;font-size:.87rem;border-bottom:1px solid #e2e8f0;}
+.cmp-row:last-child{border:none;}
+.cmp-a .cmp-hdr{background:var(--mid);color:#fff;}
+.cmp-a .cmp-row{background:#f0f7ff;}
+.cmp-b .cmp-hdr{background:var(--orange);color:#fff;}
+.cmp-b .cmp-row{background:#fff7ed;}
+
+/* ── TIMELINE ── */
+.tl{position:relative;padding-left:30px;margin:16px 0;}
+.tl::before{content:'';position:absolute;left:7px;top:0;bottom:0;width:3px;
+            background:linear-gradient(to bottom,var(--mid),var(--gold));}
+.tl-item{position:relative;margin-bottom:16px;}
+.tl-item::before{content:'';position:absolute;left:-27px;top:5px;
+  width:14px;height:14px;border-radius:50%;background:var(--gold);
+  border:3px solid #fff;box-shadow:0 0 0 3px var(--mid);}
+.tl-yr{font-weight:900;color:var(--blue);font-size:.93rem;}
+.tl-txt{font-size:.88rem;color:var(--muted);}
+
+/* ── RUBRIC TABLE ── */
+.rubric th{background:var(--purple);}
+
+/* ── PRINT / SAVING VISUAL ── */
+.save-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:14px 0;}
+.save-step{background:linear-gradient(135deg,#1a3a6b,#1e40af);color:#fff;
+           border-radius:12px;padding:18px;text-align:center;}
+.save-step .ss-num{font-size:2rem;font-weight:900;color:var(--gold);}
+.save-step p{font-size:.83rem;margin-top:6px;color:#bfdbfe;}
+
+/* ── FOOTER ── */
+footer{background:var(--blue);color:#93c5fd;text-align:center;
+       padding:22px;font-size:.83rem;margin-top:60px;}
+footer strong{color:#fff;}
+
+/* ── MISC ── */
+code{background:#1e293b;color:#a5f3fc;padding:2px 7px;border-radius:5px;
+     font-family:'Fira Code',monospace;font-size:.85em;}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
+.badge{padding:4px 12px;border-radius:20px;font-size:.78rem;font-weight:700;}
+
+@media(max-width:640px){
+  .two-col,.three-col,.tech-trio,.compare,.mcq-opts{grid-template-columns:1fr;}
+  .hero h1{font-size:2rem;}
+  .section{padding:22px 16px;}
+}
+</style>
+</head>
+<body>
+
+<!-- SCROLLSPY -->
+<div class="scrollspy" id="spy">
+  <div class="spy-dot active" onclick="gotoSection('hero')" title="Top"></div>
+  <div class="spy-dot" onclick="gotoSection('partA')" title="Part A"></div>
+  <div class="spy-dot" onclick="gotoSection('partB')" title="Part B"></div>
+  <div class="spy-dot" onclick="gotoSection('partC')" title="Part C"></div>
+  <div class="spy-dot" onclick="gotoSection('partD')" title="Part D"></div>
+  <div class="spy-dot" onclick="gotoSection('partE')" title="Part E"></div>
+  <div class="spy-dot" onclick="gotoSection('exercises')" title="Exercises"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">💻 CS Class X</span>
+  <div class="nav-links">
+    <a href="#partA">Basics</a>
+    <a href="#partB">Features</a>
+    <a href="#partC">Create</a>
+    <a href="#partD">Practice</a>
+    <a href="#partE">Standards</a>
+    <a href="#exercises">Exercises</a>
+  </div>
+  <span class="nav-badge">Ch. 10</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-label">Computer Science · Class X · JKBOSE · Chapter 10</div>
+  <h1>Introduction to <span class="accent">&lt;HTML&gt;</span></h1>
+  <p class="hero-sub">Creating, Saving, and Running Your First Web Pages — from tag to browser output</p>
+  <div class="hero-pills">
+    <span class="pill">🏷️ Tags &amp; Elements</span>
+    <span class="pill">📄 HTML Structure</span>
+    <span class="pill">🌐 Web Browsers</span>
+    <span class="pill">🔒 Cyber Safety</span>
+    <span class="pill">✅ Exercises &amp; MCQs</span>
+  </div>
+  <div class="hero-code">
+<span class="ht">&lt;!DOCTYPE html&gt;</span>
+<span class="ht">&lt;html&gt;</span>
+  <span class="ht2">&lt;head&gt;</span>
+    <span class="ht">&lt;title&gt;</span><span class="hs">Chapter 10 – Introduction to HTML</span><span class="ht">&lt;/title&gt;</span>
+  <span class="ht2">&lt;/head&gt;</span>
+  <span class="ht2">&lt;body&gt;</span>
+    <span class="ht">&lt;h1&gt;</span><span class="hs">Welcome, Class X Student!</span><span class="ht">&lt;/h1&gt;</span>
+    <span class="ht">&lt;p&gt;</span><span class="hs">Let's build your first web page.</span><span class="ht">&lt;/p&gt;</span>
+  <span class="ht2">&lt;/body&gt;</span>
+<span class="ht">&lt;/html&gt;</span>
+  </div>
+</section>
+
+<!-- OBJECTIVES -->
+<div class="objectives">
+  <h2>🎯 Learning Objectives</h2>
+  <div class="obj-grid">
+    <div class="obj-item"><span class="obj-check">✓</span>Explain the meaning and purpose of HTML</div>
+    <div class="obj-item"><span class="obj-check">✓</span>Identify features of HTML in web design</div>
+    <div class="obj-item"><span class="obj-check">✓</span>Distinguish HTML from CSS and JavaScript</div>
+    <div class="obj-item"><span class="obj-check">✓</span>Recognise tags, elements, and attributes</div>
+    <div class="obj-item"><span class="obj-check">✓</span>Create a simple HTML document</div>
+    <div class="obj-item"><span class="obj-check">✓</span>Save and run HTML files correctly in a browser</div>
+    <div class="obj-item"><span class="obj-check">✓</span>Detect and correct common beginner mistakes</div>
+    <div class="obj-item"><span class="obj-check">✓</span>Follow good practices for accessible web pages</div>
+  </div>
+</div>
+
+
+<!-- ═══════════════ PART A ═══════════════ -->
+<div class="wrap" id="partA">
+  <div class="part-hdr">
+    <span class="part-badge">PART A</span>
+    <h2>Understanding Web Pages and HTML</h2>
+  </div>
+  <div class="section">
+
+    <h2 class="sec-title">10.1 The Web Page: A Digital Page on the Internet</h2>
+    <p>A <strong>web page</strong> is a digital document that can be opened in a web browser. It may contain text, pictures, links, tables, audio, video, forms, and many other elements. When you read an article on Wikipedia, watch a video on YouTube, or open your school website — you are viewing a web page.</p>
+
+    <div class="img-row">
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=600&q=80" alt="Web design on screen"/>
+        <div class="img-caption">🌐 A web page displayed in a browser — built with HTML</div>
+      </div>
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&q=80" alt="Coding HTML"/>
+        <div class="img-caption">💻 HTML code being written in a text editor</div>
+      </div>
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&q=80" alt="Developer laptop"/>
+        <div class="img-caption">🖥️ From code in a text editor to a live web page</div>
+      </div>
+    </div>
+
+    <div class="box info-box">
+      <div class="box-hdr">💡 Simple Analogy</div>
+      <div class="box-body">Think of a web page as a page in a notebook. <strong>HTML is like the writing and structure</strong> of the page — it tells where the heading goes, where paragraphs appear, where images are inserted, and where links take the reader.</div>
+    </div>
+
+    <table>
+      <thead><tr><th>Daily Website</th><th>What You See</th><th>Hidden Behind It</th></tr></thead>
+      <tbody>
+        <tr><td>School website</td><td>Notice, timetable, gallery, contact details</td><td>HTML pages arranged into a website</td></tr>
+        <tr><td>News website</td><td>Headlines, articles, pictures, videos</td><td>HTML structure with links and media</td></tr>
+        <tr><td>Shopping website</td><td>Product name, price, image, buy button</td><td>HTML + databases + scripts</td></tr>
+        <tr><td>Educational portal</td><td>Notes, quizzes, videos, assignments</td><td>HTML pages connected with learning tools</td></tr>
+      </tbody>
+    </table>
+    <p class="cap">Table 10.1: Web pages in daily life</p>
+
+    <!-- 10.2 What is HTML -->
+    <h2 class="sec-title">10.2 What is HTML?</h2>
+    <p><strong>HTML</strong> stands for <em>HyperText Markup Language</em>. It is the standard markup language used to create and structure web pages. A markup language does not perform calculations — it <strong>marks</strong> different parts of a document so a browser can display them correctly.</p>
+
+    <div class="diagram">
+      <h3>📌 How HTML Reaches Your Screen</h3>
+      <div class="flow">
+        <div class="flow-box">📝 You write<br>HTML code</div>
+        <div class="flow-arr">→</div>
+        <div class="flow-box">💾 Save as<br>.html file</div>
+        <div class="flow-arr">→</div>
+        <div class="flow-box">🌐 Browser<br>reads tags</div>
+        <div class="flow-arr">→</div>
+        <div class="flow-box">⚙️ Browser<br>renders page</div>
+        <div class="flow-arr">→</div>
+        <div class="flow-box">👁️ You see the<br>web page!</div>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-bar">
+        <div class="code-dot" style="background:#ef4444"></div>
+        <div class="code-dot" style="background:#f59e0b"></div>
+        <div class="code-dot" style="background:#22c55e"></div>
+        <span class="code-label">Example 10.1 — firstpage.html</span>
+      </div>
+      <div class="code-body"><span class="tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html&gt;</span>
+  <span class="tag">&lt;head&gt;</span>
+    <span class="tag">&lt;title&gt;</span><span class="text">My First Page</span><span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;/head&gt;</span>
+  <span class="tag">&lt;body&gt;</span>
+    <span class="tag">&lt;h1&gt;</span><span class="text">Welcome to HTML</span><span class="tag">&lt;/h1&gt;</span>
+    <span class="tag">&lt;p&gt;</span><span class="text">This is my first web page.</span><span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></div>
+    </div>
+
+    <!-- 10.3 Full form -->
+    <h2 class="sec-title">10.3 Full Form and Meaning of HTML</h2>
+    <div class="three-col">
+      <div class="card" style="border-color:var(--mid)">
+        <div class="ci">🔗</div>
+        <h4>Hyper<span style="color:var(--mid)">Text</span></h4>
+        <p>Text that contains <strong>links</strong> to other pages. Clicking a hyperlink takes you to another location — unlike a static book.</p>
+      </div>
+      <div class="card" style="border-color:var(--purple)">
+        <div class="ci">🏷️</div>
+        <h4><span style="color:var(--purple)">Markup</span></h4>
+        <p>A method of <strong>marking content</strong> with tags so the browser understands its role (heading, paragraph, image, etc.).</p>
+      </div>
+      <div class="card" style="border-color:var(--green)">
+        <div class="ci">📜</div>
+        <h4><span style="color:var(--green)">Language</span></h4>
+        <p>A <strong>set of rules</strong> used to write documents in a way browsers can understand and display correctly.</p>
+      </div>
+    </div>
+    <p class="cap">Table 10.2: Meaning of HTML — each word explained</p>
+
+    <!-- 10.4 Not a programming language -->
+    <h2 class="sec-title">10.4 HTML is NOT a Programming Language</h2>
+    <div class="compare">
+      <div class="cmp-col cmp-a">
+        <div class="cmp-hdr">🏷️ HTML (Markup Language)</div>
+        <div class="cmp-row">Marks the <strong>structure</strong> of a web page</div>
+        <div class="cmp-row">Uses tags: <code>&lt;p&gt;</code>, <code>&lt;h1&gt;</code>, <code>&lt;img&gt;</code></div>
+        <div class="cmp-row">Displayed by a <strong>browser</strong></div>
+        <div class="cmp-row">Cannot make decisions or loop</div>
+        <div class="cmp-row">Example: <em>create a heading</em></div>
+      </div>
+      <div class="cmp-col cmp-b">
+        <div class="cmp-hdr">⚙️ Programming Language (e.g. Python)</div>
+        <div class="cmp-row">Gives instructions to <strong>perform operations</strong></div>
+        <div class="cmp-row">Uses variables, conditions, loops, functions</div>
+        <div class="cmp-row">Executed by an interpreter or compiler</div>
+        <div class="cmp-row">Can calculate, repeat, and make decisions</div>
+        <div class="cmp-row">Example: <em>calculate marks or run a game</em></div>
+      </div>
+    </div>
+    <p class="cap">Table 10.3: HTML versus Programming Languages</p>
+
+    <!-- 10.5 Role -->
+    <h2 class="sec-title">10.5 Role of HTML in Web Designing</h2>
+    <p>A modern website is built using three complementary technologies. Think of it as building a person:</p>
+    <div class="tech-trio">
+      <div class="tech-card tc-html">
+        <div class="ti">🦴</div>
+        <h4>HTML = Skeleton</h4>
+        <p>Provides the <strong>structure</strong> — headings, paragraphs, images, lists, links</p>
+      </div>
+      <div class="tech-card tc-css">
+        <div class="ti">👗</div>
+        <h4>CSS = Clothing</h4>
+        <p>Provides the <strong>style</strong> — colours, fonts, layout, spacing</p>
+      </div>
+      <div class="tech-card tc-js">
+        <div class="ti">💪</div>
+        <h4>JavaScript = Action</h4>
+        <p>Provides <strong>interactivity</strong> — button clicks, animations, forms</p>
+      </div>
+    </div>
+
+    <div class="img-card">
+      <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=1000&q=80" alt="Web technologies CSS HTML JavaScript"/>
+      <div class="img-caption">🌐 HTML, CSS, and JavaScript work together to build modern websites</div>
+    </div>
+
+    <table>
+      <thead><tr><th>Technology</th><th>Role</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><strong>HTML</strong></td><td>Structure of the page</td><td>Heading, paragraph, image, list</td></tr>
+        <tr><td><strong>CSS</strong></td><td>Presentation and style</td><td>Colour, font, spacing, layout</td></tr>
+        <tr><td><strong>JavaScript</strong></td><td>Interactivity and behaviour</td><td>Button click, form validation, slideshow</td></tr>
+        <tr><td><strong>Web Browser</strong></td><td>Displays the final output</td><td>Chrome, Firefox, Edge, Safari</td></tr>
+      </tbody>
+    </table>
+    <p class="cap">Table 10.4: Main technologies used in web pages</p>
+
+    <div class="box activity-box">
+      <div class="box-hdr">✎ Activity 10.1 – Observe a Website</div>
+      <div class="box-body">Open any school or educational website. Identify the heading, paragraphs, images, lists, and links on the page. Write down which parts are likely created using HTML tags.</div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ═══════════════ PART B ═══════════════ -->
+<div class="wrap" id="partB">
+  <div class="part-hdr">
+    <span class="part-badge">PART B</span>
+    <h2>Features and Basic Concepts of HTML</h2>
+  </div>
+  <div class="section">
+
+    <h2 class="sec-title">10.6 Features of HTML</h2>
+    <div class="cards">
+      <div class="card" style="border-color:var(--mid)"><div class="ci">📖</div><h4>Easy to Learn</h4><p>Simple tags beginners can understand and use within minutes.</p></div>
+      <div class="card" style="border-color:var(--green)"><div class="ci">🖥️</div><h4>Platform Independent</h4><p>Runs on Windows, Linux, macOS, Android — any system with a browser.</p></div>
+      <div class="card" style="border-color:var(--purple)"><div class="ci">🌐</div><h4>Browser Supported</h4><p>All major browsers — Chrome, Firefox, Edge, Safari — can display HTML.</p></div>
+      <div class="card" style="border-color:var(--gold)"><div class="ci">🔗</div><h4>Hyperlink Support</h4><p>Connects pages using links — the basic idea of the Web.</p></div>
+      <div class="card" style="border-color:var(--orange)"><div class="ci">🎬</div><h4>Multimedia Support</h4><p>Can include images, audio, video, and animations.</p></div>
+      <div class="card" style="border-color:var(--red)"><div class="ci">📝</div><h4>Text Formatting</h4><p>Organises headings, paragraphs, bold, italic, and lists.</p></div>
+      <div class="card" style="border-color:var(--teal)"><div class="ci">📋</div><h4>Form Support</h4><p>Collects user input using forms, text boxes, buttons, and checkboxes.</p></div>
+      <div class="card" style="border-color:var(--blue)"><div class="ci">🆓</div><h4>Free and Open</h4><p>No licence fee required to write or view HTML pages — open to all.</p></div>
+    </div>
+    <p class="cap">Table 10.5: Important features of HTML</p>
+
+    <!-- 10.7 Tags Elements Attributes -->
+    <h2 class="sec-title">10.7 Tags, Elements, and Attributes</h2>
+
+    <div class="img-row">
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=500&q=80" alt="HTML tags code"/>
+        <div class="img-caption">🏷️ HTML tags mark every piece of content on a page</div>
+      </div>
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1593720219276-0b1eacd0aef4?w=500&q=80" alt="Web development code"/>
+        <div class="img-caption">📐 Attributes add extra detail to HTML elements</div>
+      </div>
+    </div>
+
+    <!-- Tag anatomy graphic -->
+    <div class="tag-anatomy">
+      <h3 style="color:var(--gold);margin-bottom:16px;">🔬 Anatomy of an HTML Element</h3>
+      <div class="code-line">
+        <span style="color:#f472b6">&lt;p</span>
+        <span style="color:#a5f3fc"> align</span><span style="color:#fff">=</span><span style="color:#fbbf24">"center"</span><span style="color:#f472b6">&gt;</span>
+        <span style="color:#86efac">Welcome to my web page</span>
+        <span style="color:#f472b6">&lt;/p&gt;</span>
+      </div>
+      <div class="annotations">
+        <div class="ann"><strong>Opening Tag</strong><br><code style="color:#f472b6">&lt;p&gt;</code></div>
+        <div class="ann"><strong>Attribute Name</strong><br><code style="color:#a5f3fc">align</code></div>
+        <div class="ann"><strong>Attribute Value</strong><br><code style="color:#fbbf24">"center"</code></div>
+        <div class="ann"><strong>Content</strong><br><code style="color:#86efac">Welcome to my web page</code></div>
+        <div class="ann"><strong>Closing Tag</strong><br><code style="color:#f472b6">&lt;/p&gt;</code></div>
+      </div>
+    </div>
+
+    <table>
+      <thead><tr><th>Concept</th><th>Meaning</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Tag</strong></td><td>A keyword enclosed in angle brackets</td><td><code>&lt;p&gt;</code></td></tr>
+        <tr><td><strong>Element</strong></td><td>Opening tag + content + closing tag</td><td><code>&lt;p&gt;Hello&lt;/p&gt;</code></td></tr>
+        <tr><td><strong>Attribute</strong></td><td>Extra information inside the opening tag</td><td><code>&lt;body bgcolor="yellow"&gt;</code></td></tr>
+        <tr><td><strong>Content</strong></td><td>Text/image between tags</td><td>Hello Students</td></tr>
+      </tbody>
+    </table>
+    <p class="cap">Table 10.6: Tags, elements, attributes, and content</p>
+
+    <!-- 10.8 Container vs Empty -->
+    <h2 class="sec-title">10.8 Container Elements vs Empty Elements</h2>
+    <div class="compare">
+      <div class="cmp-col cmp-a">
+        <div class="cmp-hdr">📦 Container Elements</div>
+        <div class="cmp-row">Has an <strong>opening tag</strong> AND a <strong>closing tag</strong></div>
+        <div class="cmp-row">Wraps around content</div>
+        <div class="cmp-row"><code>&lt;html&gt;...&lt;/html&gt;</code></div>
+        <div class="cmp-row"><code>&lt;body&gt;...&lt;/body&gt;</code></div>
+        <div class="cmp-row"><code>&lt;p&gt;...&lt;/p&gt;</code></div>
+        <div class="cmp-row"><code>&lt;h1&gt;...&lt;/h1&gt;</code></div>
+      </div>
+      <div class="cmp-col cmp-b">
+        <div class="cmp-hdr">⚡ Empty Elements</div>
+        <div class="cmp-row">Has <strong>no closing tag</strong> — performs one action</div>
+        <div class="cmp-row">Stands alone</div>
+        <div class="cmp-row"><code>&lt;br&gt;</code> — line break</div>
+        <div class="cmp-row"><code>&lt;hr&gt;</code> — horizontal rule</div>
+        <div class="cmp-row"><code>&lt;img&gt;</code> — inserts image</div>
+        <div class="cmp-row"><code>&lt;input&gt;</code> — form input field</div>
+      </div>
+    </div>
+    <p class="cap">Table 10.7: Container and empty elements compared</p>
+
+    <div class="box tip-box">
+      <div class="box-hdr">📝 Exam Point</div>
+      <div class="box-body">A common exam question asks the difference between container and empty elements. Remember: <strong>Container elements hold content</strong>; <strong>empty elements perform a single action</strong>.</div>
+    </div>
+
+    <!-- 10.9 Basic rules -->
+    <h2 class="sec-title">10.9 Basic Rules for Writing HTML</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-body">Write tags inside angle brackets: <code>&lt;html&gt;</code>, <code>&lt;body&gt;</code></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body">Use closing tags for container elements: <code>&lt;/p&gt;</code>, <code>&lt;/title&gt;</code></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body">Keep structure neat by using <strong>indentation</strong> — 2 or 4 spaces per level</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body">Write file names without spaces: <code>mypage.html</code> ✓ &nbsp; <code>my page.html</code> ✗</div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-body">Save the file with <code>.html</code> or <code>.htm</code> extension</div></div>
+      <div class="step"><div class="step-num">6</div><div class="step-body">Use meaningful page titles inside the <code>&lt;title&gt;</code> element</div></div>
+      <div class="step"><div class="step-num">7</div><div class="step-body">Refresh the browser after editing the HTML file (<strong>F5</strong>)</div></div>
+      <div class="step"><div class="step-num">8</div><div class="step-body">Check spelling carefully — incorrectly spelled tags may not work</div></div>
+    </div>
+
+    <!-- 10.10 Basic Structure -->
+    <h2 class="sec-title">10.10 Basic Structure of an HTML Document</h2>
+    <p>Every HTML document follows a standard structure. This helps the browser understand the beginning and end of the page, information about the page, and the content to display.</p>
+
+    <!-- HTML Tree diagram -->
+    <div class="html-tree">
+      <span class="t0">&lt;html&gt;</span>
+      <span class="t1">&lt;head&gt;</span>
+      <span class="t2">&lt;title&gt;<span style="color:#fbbf24">My Page Title</span>&lt;/title&gt; <span class="t-comment">← shown on browser tab</span></span>
+      <span class="t1">&lt;/head&gt;</span>
+      <span class="t1">&lt;body&gt;</span>
+      <span class="t2">&lt;h1&gt;<span style="color:#fbbf24">Main Heading</span>&lt;/h1&gt; <span class="t-comment">← largest heading</span></span>
+      <span class="t2">&lt;p&gt;<span style="color:#fbbf24">Paragraph text here.</span>&lt;/p&gt; <span class="t-comment">← paragraph</span></span>
+      <span class="t1">&lt;/body&gt;</span>
+      <span class="t0">&lt;/html&gt;</span>
+    </div>
+
+    <table>
+      <thead><tr><th>Tag</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>&lt;html&gt;</code></td><td>Marks the beginning of the HTML document — root element</td></tr>
+        <tr><td><code>&lt;head&gt;</code></td><td>Contains information about the page — not displayed directly</td></tr>
+        <tr><td><code>&lt;title&gt;</code></td><td>Sets the title shown on the browser tab or title bar</td></tr>
+        <tr><td><code>&lt;body&gt;</code></td><td>Contains all the <strong>visible content</strong> of the web page</td></tr>
+      </tbody>
+    </table>
+    <p class="cap">Table 10.8: Main tags in the basic HTML structure</p>
+
+    <div class="box activity-box">
+      <div class="box-hdr">✎ Activity 10.2 – Read the Structure</div>
+      <div class="box-body">Look at the HTML tree above and underline the opening and closing tags. Count how many container elements are used. Write the answer in your notebook.</div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ═══════════════ PART C ═══════════════ -->
+<div class="wrap" id="partC">
+  <div class="part-hdr">
+    <span class="part-badge">PART C</span>
+    <h2>Creating HTML Documents</h2>
+  </div>
+  <div class="section">
+
+    <h2 class="sec-title">10.11 Tools Required for Creating HTML Documents</h2>
+    <div class="img-row">
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1519241047957-be31d7379a5d?w=500&q=80" alt="Notepad text editor"/>
+        <div class="img-caption">📝 Notepad — the simplest tool to write HTML code</div>
+      </div>
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=500&q=80" alt="VS Code editor"/>
+        <div class="img-caption">⚡ VS Code — a popular advanced HTML editor with colour highlighting</div>
+      </div>
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?w=500&q=80" alt="Web browser open"/>
+        <div class="img-caption">🌐 A web browser displays the HTML output</div>
+      </div>
+    </div>
+
+    <table>
+      <thead><tr><th>Tool</th><th>Purpose</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Text Editor</strong></td><td>Type HTML code</td><td>Notepad, Notepad++, VS Code</td></tr>
+        <tr><td><strong>Web Browser</strong></td><td>Display the output</td><td>Chrome, Edge, Firefox, Safari</td></tr>
+        <tr><td><strong>File Manager</strong></td><td>Organise HTML files and images</td><td>Windows Explorer</td></tr>
+        <tr><td><strong>Image Editor</strong> (optional)</td><td>Prepare images for web pages</td><td>Paint, Canva, GIMP</td></tr>
+      </tbody>
+    </table>
+    <p class="cap">Table 10.9: Tools needed for HTML practice</p>
+
+    <!-- 10.12 Creating first file -->
+    <h2 class="sec-title">10.12 Creating Your First HTML Document — Step by Step</h2>
+    <div class="save-steps">
+      <div class="save-step"><div class="ss-num">1</div><p>Open <strong>Notepad</strong> (or any text editor)</p></div>
+      <div class="save-step"><div class="ss-num">2</div><p>Type your <strong>HTML code</strong> carefully</p></div>
+      <div class="save-step"><div class="ss-num">3</div><p>Click <strong>File → Save As</strong></p></div>
+      <div class="save-step"><div class="ss-num">4</div><p>Select your <strong>folder</strong></p></div>
+      <div class="save-step"><div class="ss-num">5</div><p>Type filename: <strong>firstpage.html</strong></p></div>
+      <div class="save-step"><div class="ss-num">6</div><p>Set Save as type: <strong>All Files</strong></p></div>
+      <div class="save-step"><div class="ss-num">7</div><p>Click <strong>Save</strong></p></div>
+      <div class="save-step"><div class="ss-num">8</div><p>Double-click to <strong>open in browser</strong></p></div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-bar">
+        <div class="code-dot" style="background:#ef4444"></div>
+        <div class="code-dot" style="background:#f59e0b"></div>
+        <div class="code-dot" style="background:#22c55e"></div>
+        <span class="code-label">Example 10.4 — firstpage.html</span>
+      </div>
+      <div class="code-body"><span class="tag">&lt;html&gt;</span>
+  <span class="tag">&lt;head&gt;</span>
+    <span class="tag">&lt;title&gt;</span><span class="text">My First Web Page</span><span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;/head&gt;</span>
+  <span class="tag">&lt;body&gt;</span>
+    <span class="tag">&lt;h1&gt;</span><span class="text">Welcome to My Web Page</span><span class="tag">&lt;/h1&gt;</span>
+    <span class="tag">&lt;p&gt;</span><span class="text">I am learning HTML in Class X.</span><span class="tag">&lt;/p&gt;</span>
+    <span class="tag">&lt;p&gt;</span><span class="text">HTML helps us create web pages.</span><span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></div>
+    </div>
+
+    <div class="box fact-box">
+      <div class="box-hdr">★ Expected Browser Output</div>
+      <div class="box-body">The browser will show a large heading: <strong>"Welcome to My Web Page"</strong>. Below it, two paragraphs appear. The title <em>"My First Web Page"</em> will appear on the browser tab.</div>
+    </div>
+
+    <!-- 10.13 Saving correctly -->
+    <h2 class="sec-title">10.13 Saving HTML Files Correctly</h2>
+
+    <div class="img-card">
+      <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=1000&q=80" alt="Save file correctly"/>
+      <div class="img-caption">💾 Always select "All Files" in Notepad to save correctly as .html</div>
+    </div>
+
+    <table>
+      <thead><tr><th>✅ Correct Practice</th><th>❌ Wrong Practice</th><th>Reason</th></tr></thead>
+      <tbody>
+        <tr><td><code>firstpage.html</code></td><td><code>firstpage.txt</code></td><td>Browser may open it as plain text</td></tr>
+        <tr><td><code>my_school.html</code></td><td><code>my school final page.html</code></td><td>Spaces create confusion</td></tr>
+        <tr><td>Save as type: <strong>All Files</strong></td><td>Save as type: Text Documents</td><td>Notepad may add .txt automatically</td></tr>
+        <tr><td>Use a <strong>separate folder</strong></td><td>Save files randomly anywhere</td><td>Images and related files get lost</td></tr>
+      </tbody>
+    </table>
+    <p class="cap">Table 10.10: Correct and incorrect saving practices</p>
+
+    <div class="box warn-box">
+      <div class="box-hdr">⚠️ Important Note for Notepad Users</div>
+      <div class="box-body">In Windows Notepad, <strong>always select "All Files"</strong> while saving HTML pages. Otherwise, the file may be saved as <code>.txt</code> even if you typed <code>.html</code> in the name.</div>
+    </div>
+
+    <!-- 10.14 File extensions -->
+    <h2 class="sec-title">10.14 File Extensions: .html and .htm</h2>
+    <table>
+      <thead><tr><th>Extension</th><th>Meaning</th><th>Usage</th></tr></thead>
+      <tbody>
+        <tr><td><code>.html</code></td><td>HyperText Markup Language file</td><td>Most commonly used for web pages ✓</td></tr>
+        <tr><td><code>.htm</code></td><td>Short form of .html</td><td>Older but still accepted by browsers</td></tr>
+        <tr><td><code>.txt</code></td><td>Plain text file</td><td>For notes only — NOT a web page</td></tr>
+        <tr><td><code>.css</code></td><td>Cascading Style Sheet</td><td>Styling web pages</td></tr>
+        <tr><td><code>.js</code></td><td>JavaScript file</td><td>Interactive behaviour</td></tr>
+      </tbody>
+    </table>
+    <p class="cap">Table 10.11: Common web-related file extensions</p>
+
+    <!-- 10.15 Organising files -->
+    <h2 class="sec-title">10.15 Organising HTML Project Files</h2>
+    <div class="two-col">
+      <div>
+        <p>Good file organisation prevents broken images and links. Keep a clear folder structure even for small websites.</p>
+        <div class="code-block">
+          <div class="code-bar"><div class="code-dot" style="background:#ef4444"></div><div class="code-dot" style="background:#f59e0b"></div><div class="code-dot" style="background:#22c55e"></div><span class="code-label">Figure 10.1 — Folder Structure</span></div>
+          <div class="code-body"><span style="color:#fbbf24">📁 MyWebsite/</span>
+   <span style="color:#86efac">📄 index.html</span>       <span class="com">← homepage</span>
+   <span style="color:#86efac">📄 about.html</span>
+   <span style="color:#86efac">📄 contact.html</span>
+   <span style="color:#a5f3fc">📁 images/</span>
+      <span style="color:#e2e8f0">🖼️ school.jpg</span>
+      <span style="color:#e2e8f0">🖼️ logo.png</span>
+   <span style="color:#a5f3fc">📁 documents/</span>
+      <span style="color:#e2e8f0">📑 timetable.pdf</span></div>
+        </div>
+      </div>
+      <div class="img-card" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1614741118887-7a4ee193a5fa?w=500&q=80" alt="File organisation"/>
+        <div class="img-caption">📂 Organised folders make projects easy to manage</div>
+      </div>
+    </div>
+
+    <!-- 10.16 Running files -->
+    <h2 class="sec-title">10.16 Running HTML Files in a Browser</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-body">Locate the saved <code>.html</code> file in your folder</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><strong>Double-click</strong> the file — it will open in the default browser</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body">If it doesn't open: <strong>Right-click → Open with → Select browser</strong></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body">After editing the code, <strong>save the file</strong> again</div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-body">Return to the browser and press <kbd style="background:#e2e8f0;padding:2px 8px;border-radius:4px;font-family:monospace;">F5</kbd> to refresh and see changes</div></div>
+    </div>
+
+    <div class="diagram">
+      <h3>🔄 The Edit–Save–Refresh Cycle</h3>
+      <div class="flow">
+        <div class="flow-box">✏️ Edit code<br>in Notepad</div>
+        <div class="flow-arr">→</div>
+        <div class="flow-box">💾 Save file<br>Ctrl+S</div>
+        <div class="flow-arr">→</div>
+        <div class="flow-box">🌐 Switch to<br>Browser</div>
+        <div class="flow-arr">→</div>
+        <div class="flow-box">🔄 Press F5<br>to refresh</div>
+        <div class="flow-arr">→</div>
+        <div class="flow-box">👁️ See<br>updated page</div>
+      </div>
+    </div>
+
+    <!-- 10.17 View source -->
+    <h2 class="sec-title">10.17 Viewing Page Source</h2>
+    <p>Most browsers allow users to view the HTML source code of any web page — a great way to learn how real sites are built.</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-body">Open any web page in a browser</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body">Right-click on the page</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body">Choose <strong>View Page Source</strong> or press <kbd style="background:#e2e8f0;padding:2px 8px;border-radius:4px;font-family:monospace;">Ctrl+U</kbd></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body">Observe HTML tags used in the page — look for <code>&lt;title&gt;</code>, <code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;img&gt;</code></div></div>
+    </div>
+
+    <div class="box activity-box">
+      <div class="box-hdr">✎ Activity 10.3 – View Source</div>
+      <div class="box-body">Open the source code of a simple educational website. Find the <code>&lt;title&gt;</code>, <code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code>, and <code>&lt;img&gt;</code> tags if present. Write their purpose in your notebook.</div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ═══════════════ PART D ═══════════════ -->
+<div class="wrap" id="partD">
+  <div class="part-hdr">
+    <span class="part-badge">PART D</span>
+    <h2>Practice, Good Habits, and Troubleshooting</h2>
+  </div>
+  <div class="section">
+
+    <h2 class="sec-title">10.18 Common Beginner Mistakes</h2>
+    <div class="img-card">
+      <img src="https://images.unsplash.com/photo-1607799279861-4dd421887fb3?w=1000&q=80" alt="Debugging code errors"/>
+      <div class="img-caption">🐛 Debugging HTML — finding and fixing common errors</div>
+    </div>
+    <table>
+      <thead><tr><th>Problem</th><th>Possible Cause</th><th>✅ Solution</th></tr></thead>
+      <tbody>
+        <tr><td>Page opens as code, not output</td><td>File saved as .txt</td><td>Save again as .html using All Files option</td></tr>
+        <tr><td>Title does not appear on tab</td><td><code>&lt;title&gt;</code> missing or outside <code>&lt;head&gt;</code></td><td>Place title inside head section</td></tr>
+        <tr><td>Content does not show</td><td>Content written outside <code>&lt;body&gt;</code></td><td>Write visible content inside body tag</td></tr>
+        <tr><td>Browser still shows old output</td><td>File edited but not saved; browser not refreshed</td><td>Save file and press F5</td></tr>
+        <tr><td>Tags appear on screen as text</td><td>Angle brackets missing or typed wrongly</td><td>Check <code>&lt;</code> and <code>&gt;</code> carefully</td></tr>
+        <tr><td>Image does not appear</td><td>Wrong file path or image name</td><td>Check folder, spelling, and extension</td></tr>
+      </tbody>
+    </table>
+    <p class="cap">Table 10.12: Common HTML mistakes and solutions</p>
+
+    <!-- 10.19 Good Habits -->
+    <h2 class="sec-title">10.19 Good Habits for HTML Students</h2>
+    <div class="cards">
+      <div class="card" style="border-color:var(--green)"><div class="ci">🏗️</div><h4>Proper Structure</h4><p>Always start with <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, and <code>&lt;body&gt;</code>.</p></div>
+      <div class="card" style="border-color:var(--mid)"><div class="ci">⬜</div><h4>Use Indentation</h4><p>Indent nested tags to make code easy to read and debug.</p></div>
+      <div class="card" style="border-color:var(--gold)"><div class="ci">📁</div><h4>Meaningful Names</h4><p>Use <code>school.html</code> instead of <code>page1finalnew.html</code>.</p></div>
+      <div class="card" style="border-color:var(--purple)"><div class="ci">📂</div><h4>Organise Files</h4><p>Keep images and documents in separate subfolders.</p></div>
+      <div class="card" style="border-color:var(--orange)"><div class="ci">🌐</div><h4>Test in Browsers</h4><p>Test your page in more than one browser if possible.</p></div>
+      <div class="card" style="border-color:var(--teal)"><div class="ci">💾</div><h4>Keep Backups</h4><p>Keep backup copies of important project files always.</p></div>
+    </div>
+
+    <!-- 10.20 Accessibility -->
+    <h2 class="sec-title">10.20 Introduction to Accessible Web Pages</h2>
+    <div class="two-col">
+      <div>
+        <p>A good web page should be usable by <strong>all types of users</strong>, including people with disabilities. This is called <em>accessibility</em>.</p>
+        <ul class="styled">
+          <li>Use clear headings to organise content</li>
+          <li>Write meaningful link text (not just "click here")</li>
+          <li>Use alternate text for images</li>
+          <li>Do not use very small text</li>
+          <li>Avoid colour combinations that are hard to read</li>
+          <li>Keep language simple and direct</li>
+        </ul>
+      </div>
+      <div class="img-card" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1573164713712-03790a178651?w=500&q=80" alt="Inclusive design accessibility"/>
+        <div class="img-caption">♿ Accessible design includes everyone who visits your page</div>
+      </div>
+    </div>
+
+    <!-- 10.21 Mini Project -->
+    <h2 class="sec-title">10.21 Mini Project: My School Web Page</h2>
+    <div class="code-block">
+      <div class="code-bar">
+        <div class="code-dot" style="background:#ef4444"></div>
+        <div class="code-dot" style="background:#f59e0b"></div>
+        <div class="code-dot" style="background:#22c55e"></div>
+        <span class="code-label">Example 10.5 — myschool.html</span>
+      </div>
+      <div class="code-body"><span class="tag">&lt;html&gt;</span>
+  <span class="tag">&lt;head&gt;</span>
+    <span class="tag">&lt;title&gt;</span><span class="text">My School</span><span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;/head&gt;</span>
+  <span class="tag">&lt;body&gt;</span>
+    <span class="tag">&lt;h1&gt;</span><span class="text">My School</span><span class="tag">&lt;/h1&gt;</span>
+    <span class="tag">&lt;p&gt;</span><span class="text">My school is a place where I learn, grow, and build good habits.</span><span class="tag">&lt;/p&gt;</span>
+    <span class="tag">&lt;p&gt;</span><span class="text">We study different subjects and take part in sports and activities.</span><span class="tag">&lt;/p&gt;</span>
+    <span class="tag">&lt;p&gt;</span><span class="text">Computer Science helps us understand modern technology.</span><span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></div>
+    </div>
+
+    <table>
+      <thead><tr><th>Requirement</th><th>Marks</th></tr></thead>
+      <tbody>
+        <tr><td>Correct HTML structure</td><td>2</td></tr>
+        <tr><td>Meaningful title</td><td>1</td></tr>
+        <tr><td>Heading and paragraphs</td><td>2</td></tr>
+        <tr><td>Correct saving and running</td><td>2</td></tr>
+        <tr><td>Neat code and indentation</td><td>2</td></tr>
+        <tr><td>Student creativity</td><td>1</td></tr>
+      </tbody>
+    </table>
+    <p class="cap">Table 10.13: Mini project marking scheme</p>
+
+    <!-- Case Study -->
+    <div class="box case-box">
+      <div class="box-hdr">📋 Case Study 10.1 – From Notebook Page to Web Page</div>
+      <div class="box-body">
+        <p>A Class X student writes an essay titled <em>"My Village"</em> in a notebook with a heading, paragraphs, and a list of important places. The same information can become a web page using HTML — the heading uses <code>&lt;h1&gt;</code>, sentences go in <code>&lt;p&gt;</code> tags, and the list uses list tags.</p>
+        <p>The student creates <code>village.html</code> in Notepad, types the code, saves it carefully, and opens it in a browser. After refreshing, the updated content appears. This simple process is the foundation of web page designing.</p>
+        <p><strong>Think About It:</strong> If your web page has information about your school, what should be made public? Discuss privacy and responsibility before publishing online.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ═══════════════ PART E ═══════════════ -->
+<div class="wrap" id="partE">
+  <div class="part-hdr">
+    <span class="part-badge">PART E</span>
+    <h2>HTML Versions, Standards, and Page Planning</h2>
+  </div>
+  <div class="section">
+
+    <h2 class="sec-title">10.22 Evolution of HTML</h2>
+    <div class="img-card">
+      <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1000&q=80" alt="Technology evolution timeline"/>
+      <div class="img-caption">📅 HTML has evolved from simple text pages to powerful multimedia web apps</div>
+    </div>
+
+    <div class="tl">
+      <div class="tl-item"><div class="tl-yr">Early 1990s</div><div class="tl-txt">Basic HTML for simple linked documents — scientists share information on the Web</div></div>
+      <div class="tl-item"><div class="tl-yr">Mid 1990s</div><div class="tl-txt">Images, tables, and forms added — web pages become more useful and visual</div></div>
+      <div class="tl-item"><div class="tl-yr">HTML 4 era</div><div class="tl-txt">Better structure and web standards — websites become organised and compatible</div></div>
+      <div class="tl-item"><div class="tl-yr">XHTML era</div><div class="tl-txt">Stricter writing style based on XML — cleaner and more disciplined coding</div></div>
+      <div class="tl-item"><div class="tl-yr">HTML5 (current)</div><div class="tl-txt">Audio, video, canvas, semantic tags, mobile-friendly pages, and web APIs</div></div>
+    </div>
+
+    <!-- 10.23 W3C -->
+    <h2 class="sec-title">10.23 Web Standards and the W3C</h2>
+    <div class="two-col">
+      <div>
+        <p>The <strong>World Wide Web Consortium (W3C)</strong> is an international organisation that develops web standards — common rules that ensure every browser can display pages correctly.</p>
+        <ul class="styled">
+          <li>Standards help browsers display pages consistently</li>
+          <li>Standards help developers write clean, reliable code</li>
+          <li>Standards support accessibility for users with disabilities</li>
+          <li>Standards keep the Web open and not controlled by one company</li>
+          <li>Standards allow websites to work on all devices</li>
+        </ul>
+      </div>
+      <div class="img-card" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=500&q=80" alt="World Wide Web standards"/>
+        <div class="img-caption">🌍 W3C makes the Web open and accessible for everyone</div>
+      </div>
+    </div>
+
+    <!-- 10.24 DOCTYPE -->
+    <h2 class="sec-title">10.24 The <code>&lt;!DOCTYPE html&gt;</code> Declaration</h2>
+    <p>In modern HTML, pages begin with <code>&lt;!DOCTYPE html&gt;</code>. This is <strong>not an HTML tag</strong> — it tells the browser to use the modern HTML standard.</p>
+
+    <div class="code-block">
+      <div class="code-bar">
+        <div class="code-dot" style="background:#ef4444"></div>
+        <div class="code-dot" style="background:#f59e0b"></div>
+        <div class="code-dot" style="background:#22c55e"></div>
+        <span class="code-label">Example 10.6 — Modern HTML with DOCTYPE</span>
+      </div>
+      <div class="code-body"><span style="color:#f472b6">&lt;!DOCTYPE html&gt;</span>     <span class="com">← tells browser to use modern HTML</span>
+<span class="tag">&lt;html&gt;</span>
+  <span class="tag">&lt;head&gt;</span>
+    <span class="tag">&lt;title&gt;</span><span class="text">Page with Doctype</span><span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;/head&gt;</span>
+  <span class="tag">&lt;body&gt;</span>
+    <span class="tag">&lt;h1&gt;</span><span class="text">Hello Students</span><span class="tag">&lt;/h1&gt;</span>
+    <span class="tag">&lt;p&gt;</span><span class="text">This page uses the modern HTML doctype.</span><span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></div>
+    </div>
+
+    <!-- 10.25 Planning -->
+    <h2 class="sec-title">10.25 Planning a Web Page Before Writing Code</h2>
+    <table>
+      <thead><tr><th>Planning Question</th><th>Example Answer</th></tr></thead>
+      <tbody>
+        <tr><td>What is the topic?</td><td>My School, My Village, Pollution, Travel</td></tr>
+        <tr><td>Who is the audience?</td><td>Students, parents, teachers, visitors</td></tr>
+        <tr><td>What sections are required?</td><td>Heading, introduction, main info, contact</td></tr>
+        <tr><td>What files are needed?</td><td>HTML file, images, documents</td></tr>
+        <tr><td>How will the page be tested?</td><td>Open in browser, check spelling, refresh</td></tr>
+      </tbody>
+    </table>
+    <p class="cap">Table 10.19: Planning questions for a web page</p>
+
+    <!-- 10.26 About Me -->
+    <h2 class="sec-title">10.26 Sample Page: About Me</h2>
+    <div class="code-block">
+      <div class="code-bar">
+        <div class="code-dot" style="background:#ef4444"></div>
+        <div class="code-dot" style="background:#f59e0b"></div>
+        <div class="code-dot" style="background:#22c55e"></div>
+        <span class="code-label">Example 10.7 — aboutme.html</span>
+      </div>
+      <div class="code-body"><span class="tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html&gt;</span>
+  <span class="tag">&lt;head&gt;</span>
+    <span class="tag">&lt;title&gt;</span><span class="text">About Me</span><span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;/head&gt;</span>
+  <span class="tag">&lt;body&gt;</span>
+    <span class="tag">&lt;h1&gt;</span><span class="text">About Me</span><span class="tag">&lt;/h1&gt;</span>
+    <span class="tag">&lt;p&gt;</span><span class="text">My name is Ayaan. I am a Class X student.</span><span class="tag">&lt;/p&gt;</span>
+    <span class="tag">&lt;p&gt;</span><span class="text">I like Computer Science because it helps me understand technology.</span><span class="tag">&lt;/p&gt;</span>
+    <span class="tag">&lt;p&gt;</span><span class="text">My hobbies are reading, playing cricket, and learning new computer skills.</span><span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></div>
+    </div>
+
+    <!-- 10.28 Browser rendering -->
+    <h2 class="sec-title">10.28 Browser Rendering: From Code to Output</h2>
+    <div class="diagram">
+      <h3>⚙️ How a Browser Renders an HTML Page</h3>
+      <div class="flow">
+        <div class="flow-box">📄 Browser opens<br>.html file</div>
+        <div class="flow-arr">→</div>
+        <div class="flow-box">📖 Reads code<br>top to bottom</div>
+        <div class="flow-arr">→</div>
+        <div class="flow-box">🗂️ Identifies<br>&lt;head&gt; &amp; title</div>
+        <div class="flow-arr">→</div>
+        <div class="flow-box">📝 Reads &lt;body&gt;<br>headings &amp; ¶</div>
+        <div class="flow-arr">→</div>
+        <div class="flow-box">🎨 Builds visual<br>page layout</div>
+        <div class="flow-arr">→</div>
+        <div class="flow-box">👁️ Displays final<br>output to user</div>
+      </div>
+    </div>
+
+    <!-- 10.29 Checklist -->
+    <h2 class="sec-title">10.29 Checklist Before Submitting an HTML Practical</h2>
+    <div class="checklist" id="cl">
+      <div class="cl-item"><div class="cl-box" onclick="toggleCl(this)"></div>File is saved with .html extension</div>
+      <div class="cl-item"><div class="cl-box" onclick="toggleCl(this)"></div>File opens in a browser</div>
+      <div class="cl-item"><div class="cl-box" onclick="toggleCl(this)"></div>Page has a meaningful title</div>
+      <div class="cl-item"><div class="cl-box" onclick="toggleCl(this)"></div>Visible content is written inside body tag</div>
+      <div class="cl-item"><div class="cl-box" onclick="toggleCl(this)"></div>Tags are properly opened and closed</div>
+      <div class="cl-item"><div class="cl-box" onclick="toggleCl(this)"></div>Code is neatly indented</div>
+      <div class="cl-item"><div class="cl-box" onclick="toggleCl(this)"></div>Spelling and grammar checked</div>
+      <div class="cl-item"><div class="cl-box" onclick="toggleCl(this)"></div>Output matches the teacher instruction</div>
+      <div class="cl-item"><div class="cl-box" onclick="toggleCl(this)"></div>No private personal information included</div>
+    </div>
+    <p class="cap">✅ Click each item to check it off!</p>
+
+    <!-- Quick Revision -->
+    <div class="box summary-box" style="margin-top:28px;">
+      <div class="box-hdr">⚡ Quick Revision Box</div>
+      <div class="box-body">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;font-size:.9rem;">
+          <div>🏷️ HTML creates <strong>structure</strong></div>
+          <div>🎨 CSS creates <strong>style</strong></div>
+          <div>⚡ JavaScript creates <strong>interactivity</strong></div>
+          <div>📝 Text editor is used to <strong>write</strong> HTML</div>
+          <div>🌐 Browser is used to <strong>run</strong> HTML</div>
+          <div>💾 Save files with <strong>.html</strong> extension</div>
+          <div>👁️ Visible content goes inside <code>&lt;body&gt;</code></div>
+          <div>📌 Page title goes inside <code>&lt;title&gt;</code></div>
+          <div>🔄 Always save changes and press <strong>F5</strong></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ═══════════════ EXERCISES ═══════════════ -->
+<div class="wrap" id="exercises">
+  <div class="part-hdr">
+    <span class="part-badge">EXERCISES</span>
+    <h2>MCQs, Practice Questions &amp; Lab Worksheets</h2>
+  </div>
+  <div class="section">
+
+    <h2 class="sec-title">A. Multiple Choice Questions (Interactive)</h2>
+    <p style="margin-bottom:14px;">Click an option to check your answer instantly!</p>
+
+    <div id="mcq">
+
+      <div class="mcq-item"><div class="mcq-q">1. HTML stands for:</div><div class="mcq-opts">
+        <div class="mcq-opt" data-c="true">HyperText Markup Language</div>
+        <div class="mcq-opt">HighText Machine Language</div>
+        <div class="mcq-opt">Hyper Tool Markup Link</div>
+        <div class="mcq-opt">Home Tool Markup Language</div>
+      </div><div class="mcq-ans">✅ Answer: (a) HyperText Markup Language</div></div>
+
+      <div class="mcq-item"><div class="mcq-q">2. HTML is mainly used to:</div><div class="mcq-opts">
+        <div class="mcq-opt" data-c="true">Create the structure of web pages</div>
+        <div class="mcq-opt">Calculate marks</div>
+        <div class="mcq-opt">Store databases</div>
+        <div class="mcq-opt">Design operating systems</div>
+      </div><div class="mcq-ans">✅ Answer: (a) Create the structure of web pages</div></div>
+
+      <div class="mcq-item"><div class="mcq-q">3. Which software is used to display HTML output?</div><div class="mcq-opts">
+        <div class="mcq-opt" data-c="true">Web browser</div>
+        <div class="mcq-opt">Calculator</div>
+        <div class="mcq-opt">Spreadsheet</div>
+        <div class="mcq-opt">Antivirus</div>
+      </div><div class="mcq-ans">✅ Answer: (a) Web browser</div></div>
+
+      <div class="mcq-item"><div class="mcq-q">4. Which tag defines the visible part of a web page?</div><div class="mcq-opts">
+        <div class="mcq-opt" data-c="true">&lt;body&gt;</div>
+        <div class="mcq-opt">&lt;head&gt;</div>
+        <div class="mcq-opt">&lt;title&gt;</div>
+        <div class="mcq-opt">&lt;file&gt;</div>
+      </div><div class="mcq-ans">✅ Answer: (a) &lt;body&gt;</div></div>
+
+      <div class="mcq-item"><div class="mcq-q">5. HTML files are commonly saved with which extension?</div><div class="mcq-opts">
+        <div class="mcq-opt" data-c="true">.html</div>
+        <div class="mcq-opt">.docx</div>
+        <div class="mcq-opt">.xlsx</div>
+        <div class="mcq-opt">.pptx</div>
+      </div><div class="mcq-ans">✅ Answer: (a) .html</div></div>
+
+      <div class="mcq-item"><div class="mcq-q">6. Which is an example of a container element?</div><div class="mcq-opts">
+        <div class="mcq-opt" data-c="true">&lt;p&gt;...&lt;/p&gt;</div>
+        <div class="mcq-opt">&lt;br&gt;</div>
+        <div class="mcq-opt">&lt;hr&gt;</div>
+        <div class="mcq-opt">&lt;img&gt;</div>
+      </div><div class="mcq-ans">✅ Answer: (a) &lt;p&gt;...&lt;/p&gt;</div></div>
+
+      <div class="mcq-item"><div class="mcq-q">7. Which of the following is an empty element?</div><div class="mcq-opts">
+        <div class="mcq-opt" data-c="true">&lt;br&gt;</div>
+        <div class="mcq-opt">&lt;title&gt;...&lt;/title&gt;</div>
+        <div class="mcq-opt">&lt;body&gt;...&lt;/body&gt;</div>
+        <div class="mcq-opt">&lt;p&gt;...&lt;/p&gt;</div>
+      </div><div class="mcq-ans">✅ Answer: (a) &lt;br&gt;</div></div>
+
+      <div class="mcq-item"><div class="mcq-q">8. What is the purpose of attributes?</div><div class="mcq-opts">
+        <div class="mcq-opt" data-c="true">To provide extra information about an element</div>
+        <div class="mcq-opt">To delete a file</div>
+        <div class="mcq-opt">To shut down a browser</div>
+        <div class="mcq-opt">To create a database</div>
+      </div><div class="mcq-ans">✅ Answer: (a) To provide extra information about an element</div></div>
+
+      <div class="mcq-item"><div class="mcq-q">9. Which key is used to refresh a browser page?</div><div class="mcq-opts">
+        <div class="mcq-opt" data-c="true">F5</div>
+        <div class="mcq-opt">F1</div>
+        <div class="mcq-opt">F2</div>
+        <div class="mcq-opt">Esc</div>
+      </div><div class="mcq-ans">✅ Answer: (a) F5</div></div>
+
+      <div class="mcq-item"><div class="mcq-q">10. The source code of a web page is viewed using:</div><div class="mcq-opts">
+        <div class="mcq-opt" data-c="true">Ctrl+U</div>
+        <div class="mcq-opt">Ctrl+P</div>
+        <div class="mcq-opt">Ctrl+S</div>
+        <div class="mcq-opt">Ctrl+X</div>
+      </div><div class="mcq-ans">✅ Answer: (a) Ctrl+U</div></div>
+
+      <div class="mcq-item"><div class="mcq-q">11. Which technology is mainly used for styling web pages?</div><div class="mcq-opts">
+        <div class="mcq-opt" data-c="true">CSS</div>
+        <div class="mcq-opt">SQL</div>
+        <div class="mcq-opt">MS Access</div>
+        <div class="mcq-opt">BIOS</div>
+      </div><div class="mcq-ans">✅ Answer: (a) CSS</div></div>
+
+      <div class="mcq-item"><div class="mcq-q">12. Which technology adds interactivity to web pages?</div><div class="mcq-opts">
+        <div class="mcq-opt" data-c="true">JavaScript</div>
+        <div class="mcq-opt">Notepad</div>
+        <div class="mcq-opt">FTP</div>
+        <div class="mcq-opt">DNS</div>
+      </div><div class="mcq-ans">✅ Answer: (a) JavaScript</div></div>
+
+      <div class="mcq-item"><div class="mcq-q">13. Which tag is used for a paragraph?</div><div class="mcq-opts">
+        <div class="mcq-opt" data-c="true">&lt;p&gt;</div>
+        <div class="mcq-opt">&lt;para&gt;</div>
+        <div class="mcq-opt">&lt;text&gt;</div>
+        <div class="mcq-opt">&lt;pg&gt;</div>
+      </div><div class="mcq-ans">✅ Answer: (a) &lt;p&gt;</div></div>
+
+      <div class="mcq-item"><div class="mcq-q">14. Which tag is used for the main heading?</div><div class="mcq-opts">
+        <div class="mcq-opt" data-c="true">&lt;h1&gt;</div>
+        <div class="mcq-opt">&lt;head1&gt;</div>
+        <div class="mcq-opt">&lt;heading&gt;</div>
+        <div class="mcq-opt">&lt;main&gt;</div>
+      </div><div class="mcq-ans">✅ Answer: (a) &lt;h1&gt;</div></div>
+
+      <div class="mcq-item"><div class="mcq-q">15. Accessibility in web design means:</div><div class="mcq-opts">
+        <div class="mcq-opt" data-c="true">Making pages usable by more people</div>
+        <div class="mcq-opt">Making files hidden</div>
+        <div class="mcq-opt">Making passwords public</div>
+        <div class="mcq-opt">Making code unreadable</div>
+      </div><div class="mcq-ans">✅ Answer: (a) Making pages usable by more people</div></div>
+
+    </div><!-- /mcq -->
+
+    <!-- TRUE/FALSE -->
+    <div class="ex-sec" style="margin-top:28px;">
+      <div class="ex-title">B. True or False</div>
+      <div class="ex-body">
+        <div class="ex-q">1. HTML is used to create the structure of web pages. <span class="ex-ans">→ True ✅</span></div>
+        <div class="ex-q">2. A browser displays the output of an HTML file. <span class="ex-ans">→ True ✅</span></div>
+        <div class="ex-q">3. The &lt;title&gt; tag is written inside the &lt;body&gt; section. <span class="ex-ans">→ False ❌ (inside &lt;head&gt;)</span></div>
+        <div class="ex-q">4. The visible content of a web page is written inside the body section. <span class="ex-ans">→ True ✅</span></div>
+        <div class="ex-q">5. A file saved as .txt is always treated as an HTML file. <span class="ex-ans">→ False ❌</span></div>
+        <div class="ex-q">6. Tags are written inside angle brackets. <span class="ex-ans">→ True ✅</span></div>
+        <div class="ex-q">7. A container element has both opening and closing tags. <span class="ex-ans">→ True ✅</span></div>
+        <div class="ex-q">8. All HTML elements are empty elements. <span class="ex-ans">→ False ❌</span></div>
+        <div class="ex-q">9. CSS is mainly used to structure web page content. <span class="ex-ans">→ False ❌ (CSS is for styling)</span></div>
+        <div class="ex-q">10. Good indentation makes code easier to read. <span class="ex-ans">→ True ✅</span></div>
+      </div>
+    </div>
+
+    <!-- FILL IN THE BLANKS -->
+    <div class="ex-sec">
+      <div class="ex-title">C. Fill in the Blanks</div>
+      <div class="ex-body">
+        <div class="ex-q">1. HTML stands for ___. <span class="ex-ans">→ HyperText Markup Language</span></div>
+        <div class="ex-q">2. A web page is displayed using a ___. <span class="ex-ans">→ web browser</span></div>
+        <div class="ex-q">3. HTML files are saved with the extension ___. <span class="ex-ans">→ .html</span></div>
+        <div class="ex-q">4. The visible content of a web page is written inside the ___ tag. <span class="ex-ans">→ &lt;body&gt;</span></div>
+        <div class="ex-q">5. The title shown on the browser tab is written inside the ___ tag. <span class="ex-ans">→ &lt;title&gt;</span></div>
+        <div class="ex-q">6. A keyword written inside angle brackets is called a ___. <span class="ex-ans">→ tag</span></div>
+        <div class="ex-q">7. An element with opening, content, and closing tag is called a ___ element. <span class="ex-ans">→ container</span></div>
+        <div class="ex-q">8. An element that does not hold content is called an ___ element. <span class="ex-ans">→ empty</span></div>
+        <div class="ex-q">9. ___ is used to style web pages. <span class="ex-ans">→ CSS</span></div>
+        <div class="ex-q">10. The shortcut to refresh a browser is ___. <span class="ex-ans">→ F5</span></div>
+        <div class="ex-q">11. In Notepad, save HTML using Save as type: ___. <span class="ex-ans">→ All Files</span></div>
+        <div class="ex-q">12. The first page of a website is often named ___. <span class="ex-ans">→ index.html</span></div>
+        <div class="ex-q">13. The HTML code behind a web page is called ___. <span class="ex-ans">→ source code</span></div>
+        <div class="ex-q">14. ___ is used to add interactivity to web pages. <span class="ex-ans">→ JavaScript</span></div>
+        <div class="ex-q">15. Designing web pages for all users is called ___. <span class="ex-ans">→ accessibility</span></div>
+      </div>
+    </div>
+
+    <!-- SHORT ANSWER -->
+    <div class="ex-sec">
+      <div class="ex-title">D. Short Answer Questions</div>
+      <div class="ex-body">
+        <div class="ex-q">1. Define HTML.</div>
+        <div class="ex-q">2. What is a web page?</div>
+        <div class="ex-q">3. Why is HTML called a markup language?</div>
+        <div class="ex-q">4. Why is HTML not considered a full programming language?</div>
+        <div class="ex-q">5. Write any four features of HTML.</div>
+        <div class="ex-q">6. Differentiate between a tag and an element.</div>
+        <div class="ex-q">7. What is an attribute? Give one example.</div>
+        <div class="ex-q">8. Differentiate between container and empty elements.</div>
+        <div class="ex-q">9. Write the basic structure of an HTML document.</div>
+        <div class="ex-q">10. Name two text editors and two web browsers.</div>
+        <div class="ex-q">11. Explain how to save an HTML file correctly in Notepad.</div>
+        <div class="ex-q">12. What should you do if the browser does not show latest changes?</div>
+      </div>
+    </div>
+
+    <!-- LONG ANSWER -->
+    <div class="ex-sec">
+      <div class="ex-title">E. Long Answer Questions</div>
+      <div class="ex-body">
+        <div class="ex-q">1. Explain HTML in detail — full form, purpose, and role in web page designing.</div>
+        <div class="ex-q">2. Describe the features of HTML with suitable examples.</div>
+        <div class="ex-q">3. Explain the difference between HTML, CSS, and JavaScript with examples.</div>
+        <div class="ex-q">4. Write the steps to create, save, and run your first HTML document.</div>
+        <div class="ex-q">5. Explain the basic structure of an HTML document with a code example.</div>
+        <div class="ex-q">6. Discuss common beginner mistakes while saving and running HTML files.</div>
+        <div class="ex-q">7. What are good habits for writing neat and readable HTML code?</div>
+        <div class="ex-q">8. Explain why accessibility and responsible publishing are important in web design.</div>
+      </div>
+    </div>
+
+    <!-- HOTS -->
+    <div class="ex-sec">
+      <div class="ex-title">F. Higher Order Thinking Skills (HOTS)</div>
+      <div class="ex-body">
+        <div class="ex-q">1. A student saves a file as home.html but it opens in Notepad instead of a browser. What possible mistake occurred and how can it be solved?</div>
+        <div class="ex-q">2. Why do you think HTML was designed to be simple and readable instead of complex?</div>
+        <div class="ex-q">3. If a web page has content but no proper title, how does it affect the user experience?</div>
+        <div class="ex-q">4. Compare a printed school notice and an HTML web page. Which is more useful for quick updates and why?</div>
+        <div class="ex-q">5. Design a plan for a three-page website about your school. Name the pages and describe what content each page should contain.</div>
+      </div>
+    </div>
+
+    <!-- PRACTICAL ACTIVITIES -->
+    <div class="box activity-box">
+      <div class="box-hdr">✎ Practical Activities</div>
+      <div class="box-body">
+        <p><strong>Activity 1 – Create Your First Page:</strong> Create <code>firstpage.html</code> with a title, one heading, and two paragraphs. Open in browser and show output to teacher.</p>
+        <p><strong>Activity 2 – Correct the Mistake:</strong> Save an HTML file as <code>firstpage.txt</code>. Observe what happens. Then save correctly as <code>.html</code> and compare results.</p>
+        <p><strong>Activity 3 – View Source:</strong> Open a simple website, view the page source, and identify at least five HTML tags.</p>
+        <p><strong>Activity 4 – My School Page:</strong> Create a web page titled <em>My School</em> with at least one heading and three paragraphs. Save and run it in a browser.</p>
+      </div>
+    </div>
+
+    <!-- LAB WORKSHEET ERROR FIND -->
+    <div class="ex-sec" style="margin-top:20px;">
+      <div class="ex-title">Lab Worksheet 10.2 – Find and Correct the Errors</div>
+      <div class="ex-body">
+        <p style="margin-bottom:10px;">The following code has mistakes. Find and correct them:</p>
+        <div class="code-block">
+          <div class="code-bar"><div class="code-dot" style="background:#ef4444"></div><div class="code-dot" style="background:#f59e0b"></div><div class="code-dot" style="background:#22c55e"></div><span class="code-label">Buggy Code — Find 5 Errors!</span></div>
+          <div class="code-body"><span class="tag">&lt;html&gt;</span>
+<span class="tag">&lt;head&gt;</span>
+<span style="color:#ef4444">&lt;title&gt;Wrong Page&lt;title&gt;</span>   <span class="com">← Error 1: missing /</span>
+<span style="color:#ef4444">&lt;body&gt;</span>                       <span class="com">← Error 2: &lt;head&gt; not closed</span>
+<span class="tag">&lt;h1&gt;</span><span class="text">Welcome to HTML</span><span class="tag">&lt;/h1&gt;</span>
+<span style="color:#ef4444">&lt;p&gt;This page has some mistakes.</span>  <span class="com">← Error 3: &lt;/p&gt; missing</span>
+<span class="tag">&lt;p&gt;</span><span class="text">Correct the code and run it.</span><span class="tag">&lt;/p&gt;</span>
+<span style="color:#ef4444">&lt;/html&gt;</span>                      <span class="com">← Error 4: &lt;/body&gt; missing</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAPTER TEST TABLE -->
+    <div class="ex-sec">
+      <div class="ex-title">J. Chapter Test Pattern</div>
+      <div class="ex-body">
+        <table>
+          <thead><tr><th>Section</th><th>Question Type</th><th>Marks</th></tr></thead>
+          <tbody>
+            <tr><td>A</td><td>5 MCQs × 1 mark</td><td>5</td></tr>
+            <tr><td>B</td><td>5 True/False × 1 mark</td><td>5</td></tr>
+            <tr><td>C</td><td>5 Fill in the blanks × 1 mark</td><td>5</td></tr>
+            <tr><td>D</td><td>5 Short answer × 2 marks</td><td>10</td></tr>
+            <tr><td>E</td><td>2 Long answer × 5 marks</td><td>10</td></tr>
+            <tr><td>F</td><td>1 Practical task</td><td>5</td></tr>
+            <tr><td><strong>Total</strong></td><td></td><td><strong>40</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="box summary-box" style="margin-top:24px;">
+      <div class="box-hdr">📌 Chapter Summary — Everything to Remember</div>
+      <div class="box-body">
+        <ol class="styled">
+          <li>HTML stands for HyperText Markup Language — used to create web page structure</li>
+          <li>HTML is a <strong>markup language</strong>, not a full programming language</li>
+          <li>HTML uses <strong>tags</strong> inside angle brackets: <code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;body&gt;</code></li>
+          <li>An <strong>element</strong> = opening tag + content + closing tag</li>
+          <li>An <strong>attribute</strong> gives extra information inside an opening tag</li>
+          <li>Container elements have opening and closing tags; empty elements do not</li>
+          <li>HTML files are saved with the <strong>.html</strong> extension</li>
+          <li>A text editor is used to write HTML; a browser displays the output</li>
+          <li>In Notepad, always select <strong>Save as type: All Files</strong></li>
+          <li>After editing: <strong>Save → Switch to browser → Press F5</strong></li>
+          <li>HTML5 is the modern version with audio, video, and semantic tags</li>
+          <li>Accessibility and responsible publishing are important web design values</li>
+        </ol>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <strong>Chapter 10 – Introduction to HTML</strong> &nbsp;|&nbsp; Computer Science Class X &nbsp;|&nbsp; JKBOSE &nbsp;|&nbsp; 2025–26<br>
+  <span style="font-size:.75rem;margin-top:6px;display:block;">All content for educational purposes only.</span>
+</footer>
+
+<script>
+// Interactive MCQ
+document.querySelectorAll('.mcq-opt').forEach(opt => {
+  opt.addEventListener('click', function() {
+    const item = this.closest('.mcq-item');
+    if (item.classList.contains('revealed')) return;
+    item.classList.add('revealed');
+    item.querySelectorAll('.mcq-opt').forEach(o => {
+      if (o.dataset.c === 'true') o.classList.add('correct');
+      else if (o === this) o.classList.add('wrong');
+    });
+  });
+});
+
+// Checklist
+function toggleCl(el) {
+  el.classList.toggle('checked');
+  el.textContent = el.classList.contains('checked') ? '✓' : '';
+}
+
+// Scrollspy
+const secIds = ['hero','partA','partB','partC','partD','partE','exercises'];
+const dots = document.querySelectorAll('.spy-dot');
+function updateSpy() {
+  let cur = 0;
+  secIds.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= 90) cur = i;
+  });
+  dots.forEach((d, i) => d.classList.toggle('active', i === cur));
+}
+window.addEventListener('scroll', updateSpy);
+function gotoSection(id) { document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+</script>
+</body>
+</html>
